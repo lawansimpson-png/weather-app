@@ -5,7 +5,10 @@ from flask import Flask, render_template, request
 import requests
 from dotenv import load_dotenv
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=str(Path(__file__).resolve().parent / "templates"),
+)
 
 env_path = Path(__file__).resolve().parent / ".env"
 if env_path.exists():
