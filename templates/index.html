@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Lookup</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, sans-serif;
+        background: linear-gradient(180deg, #0b1727 0%, #142b43 100%);
+        color: #f8fafc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .weather-card {
+        width: min(520px, 100%);
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(2rem, 2.5vw, 2.6rem);
+      }
+      p.subtitle {
+        margin: 0 0 28px;
+        color: #94a3b8;
+      }
+      form {
+        display: grid;
+        gap: 16px;
+      }
+      .search-row {
+        display: grid;
+        gap: 12px;
+      }
+      input[type="text"] {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 16px 18px;
+        background: rgba(15, 23, 42, 0.8);
+        color: #f8fafc;
+        font-size: 1rem;
+      }
+      button {
+        border: none;
+        border-radius: 14px;
+        padding: 16px 22px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+      }
+      .message {
+        padding: 16px;
+        border-radius: 16px;
+        background: rgba(248, 113, 113, 0.16);
+        color: #fee2e2;
+      }
+      .weather-panel {
+        margin-top: 28px;
+        display: grid;
+        gap: 24px;
+      }
+      .weather-header {
+        display: grid;
+        grid-template-columns: auto 116px;
+        gap: 20px;
+        align-items: center;
+      }
+      .weather-header h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 2.2vw, 2.4rem);
+      }
+      .weather-header p {
+        margin: 8px 0 0;
+        color: #cbd5e1;
+      }
+      .icon-container {
+        width: 116px;
+        height: 116px;
+        display: grid;
+        place-items: center;
+        background: rgba(15, 23, 42, 0.7);
+        border-radius: 28px;
+      }
+      .icon-container img {
+        width: 80px;
+        height: 80px;
+      }
+      .stats {
+        display: grid;
+        gap: 14px;
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(148, 163, 184, 0.08);
+      }
+      .stat span:first-child {
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="weather-card">
+      <h1>Weather Lookup</h1>
+      <p class="subtitle">Enter a city name to view current conditions and an icon.</p>
+
+      <form method="post">
+        <div class="search-row">
+          <input
+            type="text"
+            name="city"
+            placeholder="e.g. London, Tokyo, New York"
+            value="{{ city|e }}"
+            autocomplete="off"
+          />
+          <button type="submit">Get Weather</button>
+        </div>
+      </form>
+
+      {% if error %}
+      <div class="message">{{ error }}</div>
+      {% endif %}
+
+      {% if weather %}
+      <div class="weather-panel">
+        <div class="weather-header">
+          <div>
+            <h2>{{ weather.city }}</h2>
+            <p>{{ weather.description }}</p>
+          </div>
+          <div class="icon-container">
+            <img src="{{ weather.icon_url }}" alt="{{ weather.description }}" />
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>Temperature</span><strong>{{ weather.temperature }}°C</strong></div>
+          <div class="stat"><span>Feels like</span><strong>{{ weather.feels_like }}°C</strong></div>
+          <div class="stat"><span>Humidity</span><strong>{{ weather.humidity }}%</strong></div>
+          <div class="stat"><span>Wind speed</span><strong>{{ weather.wind_speed }} m/s</strong></div>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+  </body>
+</html>
