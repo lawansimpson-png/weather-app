@@ -131,6 +131,10 @@
             value="{{ city|e }}"
             autocomplete="off"
           />
+          <select name="units">
+            <option value="metric" {% if units == "metric" %}selected{% endif %}>Celsius (°C)</option>
+            <option value="imperial" {% if units == "imperial" %}selected{% endif %}>Fahrenheit (°F)</option>
+          </select>
           <button type="submit">Get Weather</button>
         </div>
       </form>
@@ -152,10 +156,10 @@
         </div>
 
         <div class="stats">
-          <div class="stat"><span>Temperature</span><strong>{{ weather.temperature }}°C</strong></div>
-          <div class="stat"><span>Feels like</span><strong>{{ weather.feels_like }}°C</strong></div>
+          <div class="stat"><span>Temperature</span><strong>{{ weather.temperature }}{{ weather.temperature_unit }}</strong></div>
+          <div class="stat"><span>Feels like</span><strong>{{ weather.feels_like }}{{ weather.temperature_unit }}</strong></div>
           <div class="stat"><span>Humidity</span><strong>{{ weather.humidity }}%</strong></div>
-          <div class="stat"><span>Wind speed</span><strong>{{ weather.wind_speed }} m/s</strong></div>
+          <div class="stat"><span>Wind speed</span><strong>{{ weather.wind_speed }} {{ weather.wind_unit }}</strong></div>
         </div>
       </div>
       {% endif %}
